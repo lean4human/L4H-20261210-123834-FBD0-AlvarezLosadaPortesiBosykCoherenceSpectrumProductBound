@@ -24,6 +24,30 @@
           "value": "该不等式给出相干向量与谱的张量积最大分量的仅依赖维数的下界。论文据此导出式 (21) 中显式的共同主序下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Qubits are included, with equality attained in the source. Trace one permits rank-deficient density matrices. Ties in sorting and eigenvalues and zero ensemble weights are allowed. An empty ensemble has mass zero.",
+        "correspondence": {
+          "conclusion": "The target asserts 1/d at most the product of the head of the ordered coherence vector and the maximum finite Hermitian eigenvalue, the largest component of the tensor product.",
+          "correspondence": "Paper index one corresponds to zero in Fin d. Majorizes puts the dominating vector first. Order-dual sorting gives decreasing values, and sorting an already decreasing ensemble average preserves that average. Both lists have length d and total mass one.",
+          "definitions": "Use the ordered simplex and Eq. (8), the fixed basis and Eqs. (9)–(12) for the coherence vector, and §2.3 for the decreasing spectrum. The target represents the coherence vector by the least-upper-bound predicate.",
+          "hypotheses": "The input is an arbitrary positive semidefinite complex d-by-d matrix with trace one in fixed orthonormal coordinates and d ≥ 2. For the vector input Lean requires both parts of the least-upper-bound property.",
+          "reviewer": "site-review-HC3weSJFXBatlivlX4ji_evf7JlAK1d_0QIQR6_1ICI",
+          "scope": "This review covers the affirmative universal inequality of Eq. (20). The exact common tensor-product infimum, classification of equality and Appendix B’s numerical method are separate questions. The publisher stated Eq. (21) conditionally and reported numerical evidence in d = 3.",
+          "source_statement": "Publisher PDF p. 7, §3.4, Conjecture 5, Eq. (20), asks for the lower bound ν₁(ρ)λ₁(ρ) ≥ 1/d for every density operator. The dimension convention is d ≥ 2 from p. 2, §2.1."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite coordinates, sorting, finite sums, matrices and Hermitian eigenvalues. The publisher’s majorization-lattice facts justify the mathematical reading of the relational definition. The fixed TrureTuring theorem is a separate proof citation.",
+        "domains": "Dimensions are natural numbers at least two. Matrices and pure-state amplitudes are complex, while probabilities, partial sums and the spectral maximum are real.",
+        "evidence": {
+          "audit_sha256": "4f0fc426f867d3dd8456c9ed9f7567c2b20d9d103141f1f0ab0715ba4204993c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8ec51aae745199f0fbce3dbdab1482f3fd1c756df62da19a39119ac936eb77c5"
+        },
+        "nonvacuity": "The normalized identity is a density matrix in every admissible dimension. Spectral decomposition supplies a finite pure ensemble for every density matrix, and the source’s complete majorization lattice supplies its coherence-vector supremum.",
+        "preparer": "site-publication-be99f3f12510a243d2b03f9881c03d6f86b3036e",
+        "reviewer": "site-review-HC3weSJFXBatlivlX4ji_evf7JlAK1d_0QIQR6_1ICI",
+        "source_sha256": "0f84c4e1ed5beffdc3a924d2d1f2968030d325a567b98769c5efa68f4f58bfbd",
+        "target_digest": "e8c770647ad9e08d43fc8148bc51d39ccf3684a365929721d0f2cd103eb3e8ad"
+      },
       "source": {
         "authors": [
           "Yanet Alvarez",
@@ -37,7 +61,7 @@
         "revision": "be99f3f12510a243d2b03f9881c03d6f86b3036e",
         "sha256": "0f84c4e1ed5beffdc3a924d2d1f2968030d325a567b98769c5efa68f4f58bfbd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e8c770647ad9e08d43fc8148bc51d39ccf3684a365929721d0f2cd103eb3e8ad"
     }
   }
