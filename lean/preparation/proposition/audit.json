@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source convention in §2.1 includes d = 2 and excludes d = 0 and d = 1. Positive semidefiniteness permits singular states and trace one excludes the zero state.",
+      "clause": "dimension-and-state",
+      "conclusion": "The state and dimension are inputs to the universal inequality. The basis constrains how coherence is measured, while the matrix classification includes every state in those coordinates.",
+      "definitions": "Fin d indexes an orthonormal coordinate basis of the complex d-dimensional space. The source notation for a density operator is realized as a complex square matrix.",
+      "dependencies": "The Hilbert-space coordinate convention is on p. 2 and the fixed incoherent basis is specified in §2.2. Matrix and trace notation in the target come from Mathlib.",
+      "hypotheses": "The target requires 2 ≤ d, positive semidefiniteness and complex trace one. Positive semidefiniteness also supplies the Hermitian premise used by the eigenvalue definition.",
+      "nonvacuity": "The normalized identity is positive semidefinite and has trace one in every allowed dimension, and rank-one orthogonal projectors supply pure-state inputs.",
+      "quantifiers": "The statement ranges over every natural dimension at least two and every density operator in that dimension. The fixed incoherent basis supplies coordinates for the whole problem.",
+      "scope_and_credit": "This is the finite-dimensional state domain of the authors’ Conjecture 5. A single coordinate model covers every fixed orthonormal basis by writing matrices in that basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coordinates and tied squared moduli are allowed. Ties can change the sorting permutation while giving the same ordered list of real values.",
+      "clause": "pure-state-amplitudes",
+      "conclusion": "The rearrangement takes place separately for each pure-state component before the weighted average in the next clause, as in the move from Eq. (9) to Eq. (11).",
+      "definitions": "Equation (9) uses squared complex moduli. Complex.normSq supplies those values and Tuple.sort in the order dual computes their nonincreasing rearrangement.",
+      "dependencies": "Target lines 6–8 supply the descending sort. Lines 14 and 19–21 connect its inputs and outputs to the squared complex moduli and unit normalization of each ensemble vector.",
+      "hypotheses": "The ensemble predicate requires the sum of the squared moduli to be one for every component vector. Its sorted squared moduli therefore form a probability vector.",
+      "nonvacuity": "A coordinate unit vector gives an explicit input and sorts to (1, 0, …, 0). A vector with equal squared moduli gives the uniform probability vector.",
+      "quantifiers": "Each pure-state vector in each finite ensemble has one complex amplitude for each coordinate in the fixed basis. The rearrangement acts on its entire real coordinate vector.",
+      "scope_and_credit": "The clause implements the pure-state squared-amplitude vector in Eq. (9) and the ordered version used in Eq. (11) of the journal paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty ensemble cannot have total weight one. A zero-weight unit vector contributes zero. The predicate permits singular density matrices and all finite ensemble lengths.",
+      "clause": "finite-ensemble-averages",
+      "conclusion": "Each admissible ensemble contributes the coordinatewise weighted sum of its already sorted squared-modulus vectors, which is exactly the set in Eq. (11).",
+      "definitions": "Matrix.vecMulVec applied to a vector and its entrywise conjugate has entries ψ_i times the conjugate of ψ_k, so it is the ket–bra projector in Eq. (10).",
+      "dependencies": "The averaging depends on the ordered pure-state vector in Eq. (9) and the ensemble in Eq. (10). The M = d restriction in Appendix B belongs to the numerical procedure.",
+      "hypotheses": "Every real weight is nonnegative and the weights sum to one. All vectors have norm one and the ensemble reproduces ρ by an exact matrix equality.",
+      "nonvacuity": "The spectral decomposition gives a normalized finite ensemble for every density operator, including rank-deficient ones whose zero eigenvalues can be omitted.",
+      "quantifiers": "The set ranges over every finite length m and every weight and unit-vector family on Fin m satisfying the decomposition. For a given family each vector coordinate uses the same weights.",
+      "scope_and_credit": "The target models U^psd from §2.2, Eq. (11). Arbitrary ensemble lengths preserve the journal definition and keep it independent of Appendix B’s numerical choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source tests 1 ≤ k < d on probability vectors. Lean also tests k = d and imposes equality of totals, both automatic for probability vectors. The k = 0 prefix is zero.",
+      "clause": "majorization-direction",
+      "conclusion": "The Lean upper-bound test says each ensemble average is majorized by ν. Sorting the average again simply returns its nonincreasing sequence of values.",
+      "definitions": "Majorizes x y puts the dominating list x first. With README notation u ≼ v the dominating list is v, so the relevant inequality is the sum of u at most the sum of v.",
+      "dependencies": "Equation (8) supplies the prefix order. The nonnegative weights and the ordering before each average in Eqs. (9)–(11) explain why the extra sorting step preserves the values.",
+      "hypotheses": "The comparable vectors have dimension d. The upper bound is antitone, nonnegative and of sum one. Ensemble averages have those properties by averaging ordered probability vectors with nonnegative mass-one weights.",
+      "nonvacuity": "The ordered vector (1, 0, …, 0) dominates every ordered probability vector because each nonempty prefix of the top vector has sum one.",
+      "quantifiers": "For every positive prefix length at most the common length d, Lean compares the prefix sums. The upper-bound predicate performs this comparison for every ensemble average.",
+      "scope_and_credit": "The audited uses of Majorizes are comparisons of equal-length lists from Fin d, so the intended simplex order in §2.1 governs every comparison here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The supremum may equal a particular ensemble average or lie outside the set. The predicate allows both and remains well-defined for vectors with repeated entries.",
+      "clause": "least-upper-bound",
+      "conclusion": "The last comparison is Majorizes v ν, equivalently ν ≼ v. Thus the predicate selects the coherence vector in Eq. (12), uniquely by antisymmetry.",
+      "definitions": "IsCoherenceVector first makes ν an upper bound and then demands that every upper bound majorize ν. This is precisely the least upper bound in the sorted simplex.",
+      "dependencies": "The definition uses the complete lattice described in §2.1 and the set from Eq. (11). The target introduces the least upper bound via its universal property.",
+      "hypotheses": "Both parts of the predicate use upper bounds that are decreasing, nonnegative and sum to one. Each such upper bound dominates the whole ensemble set by majorization.",
+      "nonvacuity": "The paper’s complete majorization lattice on the sorted simplex supplies a least upper bound for every ensemble set. Spectral decompositions also show these sets are nonempty for density operators.",
+      "quantifiers": "The target accepts any ν satisfying IsCoherenceVector. In its leastness clause it quantifies over every candidate upper bound v of the same ensemble set.",
+      "scope_and_credit": "Equation (12) gives the authors’ coherence vector. The first conjunct of IsCoherenceVector certifies the upper-bound property used by the later TrureTuring theorem. The second conjunct identifies this upper bound as the least one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues do not change the maximum. Zero eigenvalues are allowed and the range is nonempty because d is at least two.",
+      "clause": "top-spectral-component",
+      "conclusion": "The maximum is λ₁(ρ) when eigenvalues are put in decreasing order as in §2.3. The implementation can take this maximum directly.",
+      "definitions": "For the Hermitian density matrix, largestEigenvalue is the real supremum of the eigenvalue range. On a finite nonempty real set the supremum is its maximum.",
+      "dependencies": "The source is §2.3, p. 4, and the Lean construction uses the Mathlib Hermitian eigenvalue function and the supremum of its finite range.",
+      "hypotheses": "The positive semidefinite condition gives a Hermitian matrix and nonnegative eigenvalues. Trace one makes its spectrum a probability vector.",
+      "nonvacuity": "For the normalized identity the finite eigenvalue range is the singleton containing 1/d. In general the nonnegative eigenvalues have sum one and therefore at least one is positive.",
+      "quantifiers": "For each admissible matrix, the eigenvalue function ranges over all indices in Fin d. The target uses one real number from the whole eigenvalue range.",
+      "scope_and_credit": "Conjecture 5 uses only the largest eigenvalue of the state. The frozen definition captures that component of the paper’s spectrum without depending on how smaller eigenvalues are indexed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality is weak and permits equality. The case d = 2 is included, d = 3 has the same universal state quantifier, and all higher dimensions are included.",
+      "clause": "universal-product-bound",
+      "conclusion": "The greatest coordinate of the tensor product is the product of the greatest coordinates of the two nonnegative vectors. The Lean inequality 1/d ≤ ν₁ λ₁ has the exact direction of Eq. (20).",
+      "definitions": "The source’s one-based ν₁ is the zero-indexed head of the antitone ν. The other factor is the real maximum of the spectrum defined from the same ρ.",
+      "dependencies": "The target uses the definitions in §§2.1–2.3 and the tensor product in Eq. (15). The paper derives its explicit common lower bound in Eq. (21) conditional on Eq. (20).",
+      "hypotheses": "Every matrix input is positive semidefinite of trace one. Its spectrum and its coherence vector are nonnegative probability vectors, so multiplying their two maxima gives the maximum of all pairwise products.",
+      "nonvacuity": "At the maximally mixed state the coordinate-basis ensemble gives the top coherence vector and the spectrum is uniform, realizing equality in every allowed dimension.",
+      "quantifiers": "For every d ≥ 2 and every density matrix ρ in that dimension, the target asserts the inequality for every vector satisfying the source coherence-vector specification.",
+      "scope_and_credit": "Alvarez, Losada, Portesi and Bosyk pose the general conjecture on p. 7. Appendix A.1 settles qubits, Figure 4 gives qutrit numerical evidence, and the later fixed TrureTuring result supplies the general proof citation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8ec51aae745199f0fbce3dbdab1482f3fd1c756df62da19a39119ac936eb77c5",
+  "repository": "lean4human/L4H-20261210-123834-FBD0-AlvarezLosadaPortesiBosykCoherenceSpectrumProductBound",
+  "reviewer_operation": "site-review-HC3weSJFXBatlivlX4ji_evf7JlAK1d_0QIQR6_1ICI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses account for every object and hypothesis used in the frozen statement of Conjecture 5. They connect the allowed dimensions and density matrices, ordered pure-state vectors, all finite ensembles, prefix majorization, the least upper bound and the spectrum to publisher pp. 2–4. The final clause preserves the universal weak inequality of §3.4, Eq. (20). The source’s complete lattice supplies existence, and antisymmetry supplies uniqueness of the coherence vector represented by the Lean predicate. Proposition 4 and Appendix A.1 settle the qubit instance. Figure 4 gives numerical qutrit evidence, and Eq. (21) is conditional.",
+  "source_digest": "0f84c4e1ed5beffdc3a924d2d1f2968030d325a567b98769c5efa68f4f58bfbd",
+  "target_id": "proposition"
+}
