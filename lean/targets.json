@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123834-FBD0-AlvarezLosadaPortesiBosykCoherenceSpectrumProductBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every such dimension and density matrix the largest component of $\\nu(\\rho)\\otimes\\lambda(\\rho)$ satisfies\n\n$$\\nu_1(\\rho)\\lambda_1(\\rho)\\ge \\frac{1}{d}\\,?$$",
+          "title": "Alvarez–Losada–Portesi–Bosyk Conjecture 5 on the coherence–spectrum product bound",
+          "value": "This inequality gives a lower bound depending only on dimension for the largest component of the tensor product of the coherence vector and the spectrum. The paper uses it to obtain the explicit common majorization lower bound in Eq. (21)."
+        },
+        "zh": {
+          "statement": "对上述任意维数和密度矩阵，张量积 $\\nu(\\rho)\\otimes\\lambda(\\rho)$ 的最大分量是否总满足\n\n$$\\nu_1(\\rho)\\lambda_1(\\rho)\\ge \\frac{1}{d}\\,?$$",
+          "title": "Alvarez–Losada–Portesi–Bosyk 猜想 5：相干向量与谱的最大分量乘积下界",
+          "value": "该不等式给出相干向量与谱的张量积最大分量的仅依赖维数的下界。论文据此导出式 (21) 中显式的共同主序下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yanet Alvarez",
+          "Marcelo Losada",
+          "Mariela Portesi",
+          "Gustavo M Bosyk"
+        ],
+        "locator": "Journal and PDF p. 7, §3.4, Conjecture 5, Eq. (20). Majorization and the dimension convention are on p. 2, §2.1, Eq. (8). Pure-state decompositions and the coherence vector are on p. 3, §2.2, Eqs. (9)–(12). The decreasingly ordered spectrum is defined on p. 4, §2.3.",
+        "path": "README.md",
+        "prior_credit": "Alvarez, Losada, Portesi and Bosyk established the qubit case (Proposition 4 and Appendix A.1) and reported qutrit numerical evidence (Figure 4). The fixed TrureTuring declaration CoherenceVectorSpectrumProductBound.result proves the inequality for every majorization upper bound of the ensemble averages, which includes the source coherence vector.",
+        "revision": "be99f3f12510a243d2b03f9881c03d6f86b3036e",
+        "sha256": "0f84c4e1ed5beffdc3a924d2d1f2968030d325a567b98769c5efa68f4f58bfbd"
+      },
+      "state": "preparing",
+      "target_digest": "e8c770647ad9e08d43fc8148bc51d39ccf3684a365929721d0f2cd103eb3e8ad"
+    }
+  }
 }
