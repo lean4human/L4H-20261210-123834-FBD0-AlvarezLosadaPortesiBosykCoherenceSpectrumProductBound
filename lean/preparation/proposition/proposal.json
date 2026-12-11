@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 2$ be an integer. Fix an orthonormal basis of $\\mathbb C^d$, and let $\\rho$ be any positive semidefinite $d\\times d$ complex matrix of trace one in that basis.",
+      "id": "dimension-and-state",
+      "lean_fragment": "  ∀ (d : ℕ) (hd : 2 ≤ d) (ρ : Matrix (Fin d) (Fin d) ℂ)\n      (hρ : ρ.PosSemidef ∧ ρ.trace = 1) (ν : Fin d → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a unit vector $\\psi$, let $\\mu^\\downarrow(\\psi)$ be the decreasing rearrangement of $(|\\psi_i|^2)_{i=1}^d$.",
+      "id": "pure-state-amplitudes",
+      "lean_fragment": "noncomputable def AlvarezLosadaPortesiBosyk.decreasingRearrangement {d : ℕ}\n    (x : Fin d → ℝ) : Fin d → ℝ :=\n  x ∘ Tuple.sort (α := ℝᵒᵈ) x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $U^{\\mathrm{psd}}(\\rho)$ consist of all $\\sum_{j=1}^m p_j\\mu^\\downarrow(\\psi_j)$ over finite pure-state decompositions $\\rho=\\sum_{j=1}^m p_j\\psi_j\\psi_j^*$ with $p_j\\ge 0$, $\\sum_{j=1}^m p_j=1$, and $\\|\\psi_j\\|=1$ for every $j$.",
+      "id": "finite-ensemble-averages",
+      "lean_fragment": "def AlvarezLosadaPortesiBosyk.IsDecomposition {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) (m : ℕ)\n    (p : Fin m → ℝ) (ψ : Fin m → Fin d → ℂ) : Prop :=\n  (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n    (∀ j, ∑ i, Complex.normSq (ψ j i) = 1) ∧\n    ρ = ∑ j, (p j : ℂ) • Matrix.vecMulVec (ψ j) (star (ψ j))\n\ndef AlvarezLosadaPortesiBosyk.coherenceSet {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) : Set (Fin d → ℝ) :=\n  {u | ∃ m p ψ, AlvarezLosadaPortesiBosyk.IsDecomposition ρ m p ψ ∧\n    u = fun i => ∑ j, p j *\n      AlvarezLosadaPortesiBosyk.decreasingRearrangement (fun k => Complex.normSq (ψ j k)) i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $u\\preceq v$ for the order on decreasing probability vectors given by $\\sum_{i=1}^k u_i\\le \\sum_{i=1}^k v_i$ for $1\\le k<d$.",
+      "id": "majorization-direction",
+      "lean_fragment": "def AlvarezLosadaPortesiBosyk.Majorizes (x y : List ℝ) : Prop :=\n  (∀ k : ℕ, 1 ≤ k → k ≤ x.length → (y.take k).sum ≤ (x.take k).sum) ∧ x.sum = y.sum\n\ndef AlvarezLosadaPortesiBosyk.IsMajorizationUpperBound {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) (ν : Fin d → ℝ) : Prop :=\n  Antitone ν ∧ (∀ i, 0 ≤ ν i) ∧ (∑ i, ν i) = 1 ∧\n    ∀ u ∈ AlvarezLosadaPortesiBosyk.coherenceSet ρ,\n      AlvarezLosadaPortesiBosyk.Majorizes (List.ofFn ν)\n        (List.ofFn (AlvarezLosadaPortesiBosyk.decreasingRearrangement u))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\nu(\\rho)$ be the least upper bound of $U^{\\mathrm{psd}}(\\rho)$ in this order,",
+      "id": "least-upper-bound",
+      "lean_fragment": "def AlvarezLosadaPortesiBosyk.IsCoherenceVector {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) (ν : Fin d → ℝ) : Prop :=\n  AlvarezLosadaPortesiBosyk.IsMajorizationUpperBound ρ ν ∧\n    ∀ v : Fin d → ℝ, AlvarezLosadaPortesiBosyk.IsMajorizationUpperBound ρ v →\n      AlvarezLosadaPortesiBosyk.Majorizes (List.ofFn v) (List.ofFn ν)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\lambda(\\rho)$ be the eigenvalue vector of $\\rho$ in decreasing order.",
+      "id": "top-spectral-component",
+      "lean_fragment": "noncomputable def AlvarezLosadaPortesiBosyk.largestEigenvalue {d : ℕ}\n    {ρ : Matrix (Fin d) (Fin d) ℂ} (hρ : ρ.IsHermitian) : ℝ :=\n  sSup (Set.range hρ.eigenvalues)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every such dimension and density matrix the largest component of $\\nu(\\rho)\\otimes\\lambda(\\rho)$ satisfies\n\n$$\\nu_1(\\rho)\\lambda_1(\\rho)\\ge \\frac{1}{d}\\,?$$",
+      "id": "universal-product-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (hd : 2 ≤ d) (ρ : Matrix (Fin d) (Fin d) ℂ)\n      (hρ : ρ.PosSemidef ∧ ρ.trace = 1) (ν : Fin d → ℝ),\n    AlvarezLosadaPortesiBosyk.IsCoherenceVector ρ ν →\n      1 / (d : ℝ) ≤ ν ⟨0, by omega⟩ *\n        AlvarezLosadaPortesiBosyk.largestEigenvalue hρ.1.isHermitian",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-be99f3f12510a243d2b03f9881c03d6f86b3036e",
+  "reading": {
+    "en": {
+      "contribution": "The proposition captures the universal scalar lower bound in Conjecture 5, Eq. (20). The authors derive the explicit common majorization lower bound in Eq. (21) conditional on this inequality.",
+      "credit": "Yanet Alvarez, Marcelo Losada, Mariela Portesi and Gustavo M Bosyk pose Conjecture 5 in the 2023 journal paper. They prove the qubit case and report qutrit numerical evidence. TrureTuring proves the general inequality in the fixed declaration CoherenceVectorSpectrumProductBound.result.",
+      "motivation": "The paper compares coherence and mixedness through majorization of the tensor product of the coherence vector and the ordered spectrum. Its largest component gives a dimension-dependent way to bound the full product vector.",
+      "statement": "Is it true that for every such dimension and density matrix the largest component of $\\nu(\\rho)\\otimes\\lambda(\\rho)$ satisfies\n\n$$\\nu_1(\\rho)\\lambda_1(\\rho)\\ge \\frac{1}{d}\\,?$$",
+      "title": "Alvarez–Losada–Portesi–Bosyk Conjecture 5 on the coherence–spectrum product bound"
+    },
+    "zh": {
+      "contribution": "本题固定猜想 5 式 (20) 对所有允许维数及密度矩阵的最大分量乘积下界。论文在该猜想成立的条件下推出式 (21) 的显式共同主序下界。",
+      "credit": "猜想 5 由 Yanet Alvarez、Marcelo Losada、Mariela Portesi 和 Gustavo M Bosyk 在 2023 年期刊论文中提出。原文证明二能级情形，并报告三能级数值证据。一般情形的证明引用固定版本的 TrureTuring 声明 CoherenceVectorSpectrumProductBound.result。",
+      "motivation": "论文通过相干向量与降序谱的张量积研究相干性与混合度的主序关系。控制张量积的最大分量，可给出一个只依赖维数的下界。",
+      "statement": "对上述任意维数和密度矩阵，张量积 $\\nu(\\rho)\\otimes\\lambda(\\rho)$ 的最大分量是否总满足\n\n$$\\nu_1(\\rho)\\lambda_1(\\rho)\\ge \\frac{1}{d}\\,?$$",
+      "title": "Alvarez–Losada–Portesi–Bosyk 猜想 5：相干向量与谱的最大分量乘积下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123834-FBD0-AlvarezLosadaPortesiBosykCoherenceSpectrumProductBound",
+  "review_scope": {
+    "boundary_cases": "Qubits are included, with equality attained in the source. Trace one permits rank-deficient density matrices. Ties in sorting and eigenvalues and zero ensemble weights are allowed. An empty ensemble has mass zero.",
+    "correspondence": {
+      "conclusion": "The target asserts 1/d at most the product of the head of the ordered coherence vector and the maximum finite Hermitian eigenvalue, the largest component of the tensor product.",
+      "correspondence": "Paper index one corresponds to zero in Fin d. Majorizes puts the dominating vector first. Order-dual sorting gives decreasing values, and sorting an already decreasing ensemble average preserves that average. Both lists have length d and total mass one.",
+      "definitions": "Use the ordered simplex and Eq. (8), the fixed basis and Eqs. (9)–(12) for the coherence vector, and §2.3 for the decreasing spectrum. The target represents the coherence vector by the least-upper-bound predicate.",
+      "hypotheses": "The input is an arbitrary positive semidefinite complex d-by-d matrix with trace one in fixed orthonormal coordinates and d ≥ 2. For the vector input Lean requires both parts of the least-upper-bound property.",
+      "reviewer": "site-review-HC3weSJFXBatlivlX4ji_evf7JlAK1d_0QIQR6_1ICI",
+      "scope": "This review covers the affirmative universal inequality of Eq. (20). The exact common tensor-product infimum, classification of equality and Appendix B’s numerical method are separate questions. The publisher stated Eq. (21) conditionally and reported numerical evidence in d = 3.",
+      "source_statement": "Publisher PDF p. 7, §3.4, Conjecture 5, Eq. (20), asks for the lower bound ν₁(ρ)λ₁(ρ) ≥ 1/d for every density operator. The dimension convention is d ≥ 2 from p. 2, §2.1."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite coordinates, sorting, finite sums, matrices and Hermitian eigenvalues. The publisher’s majorization-lattice facts justify the mathematical reading of the relational definition. The fixed TrureTuring theorem is a separate proof citation.",
+    "domains": "Dimensions are natural numbers at least two. Matrices and pure-state amplitudes are complex, while probabilities, partial sums and the spectral maximum are real.",
+    "nonvacuity": "The normalized identity is a density matrix in every admissible dimension. Spectral decomposition supplies a finite pure ensemble for every density matrix, and the source’s complete majorization lattice supplies its coherence-vector supremum.",
+    "preparer": "site-publication-be99f3f12510a243d2b03f9881c03d6f86b3036e",
+    "reviewer": "site-review-HC3weSJFXBatlivlX4ji_evf7JlAK1d_0QIQR6_1ICI",
+    "source_sha256": "0f84c4e1ed5beffdc3a924d2d1f2968030d325a567b98769c5efa68f4f58bfbd",
+    "target_digest": "e8c770647ad9e08d43fc8148bc51d39ccf3684a365929721d0f2cd103eb3e8ad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yanet Alvarez",
+      "Marcelo Losada",
+      "Mariela Portesi",
+      "Gustavo M Bosyk"
+    ],
+    "locator": "Journal and PDF p. 7, §3.4, Conjecture 5, Eq. (20). Majorization and the dimension convention are on p. 2, §2.1, Eq. (8). Pure-state decompositions and the coherence vector are on p. 3, §2.2, Eqs. (9)–(12). The decreasingly ordered spectrum is defined on p. 4, §2.3.",
+    "path": "README.md",
+    "prior_credit": "Alvarez, Losada, Portesi and Bosyk established the qubit case (Proposition 4 and Appendix A.1) and reported qutrit numerical evidence (Figure 4). The fixed TrureTuring declaration CoherenceVectorSpectrumProductBound.result proves the inequality for every majorization upper bound of the ensemble averages, which includes the source coherence vector.",
+    "revision": "be99f3f12510a243d2b03f9881c03d6f86b3036e",
+    "sha256": "0f84c4e1ed5beffdc3a924d2d1f2968030d325a567b98769c5efa68f4f58bfbd"
+  },
+  "source_digest": "0f84c4e1ed5beffdc3a924d2d1f2968030d325a567b98769c5efa68f4f58bfbd",
+  "sources": {
+    "README.md": {
+      "sha256": "0f84c4e1ed5beffdc3a924d2d1f2968030d325a567b98769c5efa68f4f58bfbd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\nopen Matrix\n\nnoncomputable def AlvarezLosadaPortesiBosyk.decreasingRearrangement {d : ℕ}\n    (x : Fin d → ℝ) : Fin d → ℝ :=\n  x ∘ Tuple.sort (α := ℝᵒᵈ) x\n\ndef AlvarezLosadaPortesiBosyk.IsDecomposition {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) (m : ℕ)\n    (p : Fin m → ℝ) (ψ : Fin m → Fin d → ℂ) : Prop :=\n  (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n    (∀ j, ∑ i, Complex.normSq (ψ j i) = 1) ∧\n    ρ = ∑ j, (p j : ℂ) • Matrix.vecMulVec (ψ j) (star (ψ j))\n\ndef AlvarezLosadaPortesiBosyk.coherenceSet {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) : Set (Fin d → ℝ) :=\n  {u | ∃ m p ψ, AlvarezLosadaPortesiBosyk.IsDecomposition ρ m p ψ ∧\n    u = fun i => ∑ j, p j *\n      AlvarezLosadaPortesiBosyk.decreasingRearrangement (fun k => Complex.normSq (ψ j k)) i}\n\ndef AlvarezLosadaPortesiBosyk.Majorizes (x y : List ℝ) : Prop :=\n  (∀ k : ℕ, 1 ≤ k → k ≤ x.length → (y.take k).sum ≤ (x.take k).sum) ∧ x.sum = y.sum\n\ndef AlvarezLosadaPortesiBosyk.IsMajorizationUpperBound {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) (ν : Fin d → ℝ) : Prop :=\n  Antitone ν ∧ (∀ i, 0 ≤ ν i) ∧ (∑ i, ν i) = 1 ∧\n    ∀ u ∈ AlvarezLosadaPortesiBosyk.coherenceSet ρ,\n      AlvarezLosadaPortesiBosyk.Majorizes (List.ofFn ν)\n        (List.ofFn (AlvarezLosadaPortesiBosyk.decreasingRearrangement u))\n\n/-- The coherence vector is the least majorization upper bound from Eq. (12). -/\ndef AlvarezLosadaPortesiBosyk.IsCoherenceVector {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) (ν : Fin d → ℝ) : Prop :=\n  AlvarezLosadaPortesiBosyk.IsMajorizationUpperBound ρ ν ∧\n    ∀ v : Fin d → ℝ, AlvarezLosadaPortesiBosyk.IsMajorizationUpperBound ρ v →\n      AlvarezLosadaPortesiBosyk.Majorizes (List.ofFn v) (List.ofFn ν)\n\nnoncomputable def AlvarezLosadaPortesiBosyk.largestEigenvalue {d : ℕ}\n    {ρ : Matrix (Fin d) (Fin d) ℂ} (hρ : ρ.IsHermitian) : ℝ :=\n  sSup (Set.range hρ.eigenvalues)\n\n/-- Alvarez, Losada, Portesi and Bosyk, Conjecture 5, Eq. (20). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (hd : 2 ≤ d) (ρ : Matrix (Fin d) (Fin d) ℂ)\n      (hρ : ρ.PosSemidef ∧ ρ.trace = 1) (ν : Fin d → ℝ),\n    AlvarezLosadaPortesiBosyk.IsCoherenceVector ρ ν →\n      1 / (d : ℝ) ≤ ν ⟨0, by omega⟩ *\n        AlvarezLosadaPortesiBosyk.largestEigenvalue hρ.1.isHermitian\n",
+    "state": "preparing",
+    "target_digest": "e8c770647ad9e08d43fc8148bc51d39ccf3684a365929721d0f2cd103eb3e8ad"
+  },
+  "target_id": "proposition"
+}
