@@ -2,6 +2,8 @@
 import Target
 import D5.S3.Quantum.Information.CoherenceVectorSpectrumProductBound
 
+open scoped ComplexOrder
+
 theorem wishpool_solution : wishpool_target_prop := by
   intro d hd ρ hρ ν hν
   have hd' : 1 ≤ d := by omega
